@@ -1,0 +1,157 @@
+{
+  "name": "vibecodetracker",
+  "displayName": "VibeCodeTracker",
+  "description": "Track lines of code written manually vs AI-generated",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Developer Tools",
+    "Data Science",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "ai",
+    "copilot",
+    "productivity",
+    "analytics",
+    "tracking",
+    "metrics",
+    "code-analysis"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vibecodetracker.showCounts",
+        "title": "Show Line Counts",
+        "category": "VibeCodeTracker"
+      },
+      {
+        "command": "vibecodetracker.exportCounts",
+        "title": "Export Counts",
+        "category": "VibeCodeTracker"
+      },
+      {
+        "command": "vibecodetracker.verifyExport",
+        "title": "Verify Export File",
+        "category": "VibeCodeTracker"
+      },
+      {
+        "command": "vibecodetracker.startNewSession",
+        "title": "Start New Session",
+        "category": "VibeCodeTracker"
+      },
+      {
+        "command": "vibecodetracker.resetCounts",
+        "title": "Reset All Counters",
+        "category": "VibeCodeTracker"
+      },
+      {
+        "command": "vibecodetracker.cleanupOldSessions",
+        "title": "Cleanup Old Sessions (30+ days)",
+        "category": "VibeCodeTracker"
+      },
+      {
+        "command": "vibecodetracker.generateReport",
+        "title": "Generate Detailed Report",
+        "category": "VibeCodeTracker"
+      }
+    ],
+    "configuration": {
+      "title": "VibeCodeTracker",
+      "properties": {
+        "vibecodetracker.enableDebugLogging": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable detailed debug logging for troubleshooting"
+        },
+        "vibecodetracker.enableSophisticatedDiffAnalysis": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable sophisticated git diff-based analysis for AI changes. When AI rewrites entire files with minimal changes, only count actual modifications."
+        },
+        "vibecodetracker.diffRewriteThreshold": {
+          "type": "number",
+          "default": 0.6,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Threshold for considering something a complete rewrite (0.0 to 1.0). Above this ratio, use traditional counting."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "test": "node ./out/test/runTest.js",
+    "test:unit": "npm run compile && mocha out/test/suite/*.test.js --recursive --require ./src/test/mocha.env.js",
+    "test:watch": "npm run compile && mocha out/test/suite/*.test.js --recursive --watch",
+    "test:coverage": "npm run compile && nyc mocha out/test/suite/*.test.js --recursive",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix",
+    "clean": "rimraf out/",
+    "rebuild": "npm run clean && npm run compile",
+    "package": "vsce package",
+    "install:vsce": "npm install -g vsce",
+    "publish": "vsce publish",
+    "publish:minor": "vsce publish minor",
+    "publish:patch": "vsce publish patch",
+    "publish:major": "vsce publish major",
+    "dev": "npm run watch",
+    "build": "npm run compile",
+    "check": "npm run compile && npm run lint && npm run test:unit",
+    "start": "code --extensionDevelopmentPath=. --new-window",
+    "debug": "code --extensionDevelopmentPath=. --extensionTestsPath=./out/test --new-window",
+    "postinstall": "node ./node_modules/vscode/bin/install || echo 'No vscode module found'",
+    "format": "prettier --write src/**/*.ts",
+    "format:check": "prettier --check src/**/*.ts"
+  },
+  "dependencies": {
+    "diff": "^5.1.0"
+  },
+  "devDependencies": {
+    "@istanbuljs/nyc-config-typescript": "^1.0.2",
+    "@types/chai": "^4.3.20",
+    "@types/diff": "^7.0.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "16.x",
+    "@types/sinon": "^10.0.20",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "@vscode/test-electron": "^2.2.0",
+    "chai": "^4.5.0",
+    "chokidar": "^4.0.3",
+    "eslint": "^8.28.0",
+    "glob": "^11.0.3",
+    "mocha": "^10.8.2",
+    "nyc": "^15.1.0",
+    "prettier": "^3.6.2",
+    "rimraf": "^6.0.1",
+    "sinon": "^15.2.0",
+    "typescript": "^4.9.4"
+  },
+  "publisher": "deloitte",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/vibecodetracker.git"
+  },
+  "homepage": "https://github.com/your-org/vibecodetracker#readme",
+  "bugs": {
+    "url": "https://github.com/your-org/vibecodetracker/issues"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0078d4",
+    "theme": "dark"
+  }
+}

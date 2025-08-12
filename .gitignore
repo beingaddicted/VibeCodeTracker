@@ -1,0 +1,63 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# VS Code
+.vscode/
+.vscode-test/
+
+# Build output
+dist/
+out/
+*.vsix
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+.DS_Store?
+ehthumbs.db
+Thumbs.db:encryptable
+
+# Session and export data (runtime generated)
+sessions.json
+*.export.json
+Demo_*.json
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+
+# Coverage and testing
+coverage/
+.nyc_output/
+test-results/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Package lock files (keep only npm)
+yarn.lock
+
+# Extension storage (VS Code extension data)
+**/globalStorage/
+**/workspaceStorage/
+
+# Publishing artifacts (generated on demand)
+publishing/*.vsix

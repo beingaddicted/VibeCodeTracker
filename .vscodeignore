@@ -1,0 +1,83 @@
+# VS Code specific
+.vscode/**
+.vscode-test/**
+
+# Source files (compiled to out/)
+src/**
+
+# Git and project configuration
+.gitignore
+.gitattributes
+.yarnrc
+vsc-extension-quickstart.md
+**/tsconfig.json
+**/tslint.json
+**/.eslintrc.json
+
+# Build artifacts
+**/*.map
+**/*.ts
+
+# Dependencies (only include specific needed ones)
+node_modules/**
+!node_modules/diff/**
+
+# Test files and directories
+out/test/**
+**/test/**
+testing/**
+
+# Development and publishing files
+publishing/**
+**/*.vsix
+
+# GitHub and CI
+.github/**
+
+# Documentation (exclude all except essential)
+*.md
+!README.md
+!LICENSE.md
+!CHANGELOG.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Development logs and temp files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Development data
+Demo_*.json
+sessions.json
+*.export.json
+
+# Development documentation
+docs/**
+
+# Environment files
+.env
+
+# IDE files
+.idea/**
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+
+# Coverage reports
+coverage/**
+.nyc_output/**
+
+# Lock files (include only package-lock.json)
+yarn.lock
+
+# Misc development files
+*.tmp
+*.temp
